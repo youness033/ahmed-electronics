@@ -623,14 +623,39 @@
         const SHOP_PHONE = "212660423737"; // 0660423737 formatted for WhatsApp API
 
         // Realistic Electronics & Mobile Catalog Data
-        const products = [
+                const products = [
+            {
+                id: 101,
+                name: "iPhone 17 Pro Max (Occasion)",
+                category: "iPhone",
+                specs: "Occasion • État impeccable • Garanti chez Ahmed Electronics",
+                price: 12000,
+                badge: "Occasion",
+                image: "https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-17-pro-max-1.jpg",
+                gradient: "from-slate-700 via-slate-800 to-zinc-900",
+                icon: "fa-brands fa-apple",
+                accent: "text-amber-300"
+            },
+            {
+                id: 102,
+                name: "iPhone 13 Rose",
+                category: "iPhone",
+                specs: "Couleur Rose • État soigné • Garanti",
+                price: 3200,
+                badge: "Rose",
+                image: "https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-13-01.jpg",
+                gradient: "from-pink-900 via-slate-800 to-slate-900",
+                icon: "fa-brands fa-apple",
+                accent: "text-pink-300"
+            },
             {
                 id: 1,
-                name: "iPhone 17 Pro Max",
+                name: "iPhone 15 Pro Max",
                 category: "iPhone",
                 specs: "256 Go • Titane Naturel • État Neuf / Garanti",
-                price: 12000 ,
+                price: 13490,
                 badge: "Best-Seller",
+                image: "https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-15-pro-max-1.jpg",
                 gradient: "from-slate-700 via-slate-800 to-zinc-900",
                 icon: "fa-brands fa-apple",
                 accent: "text-amber-300"
@@ -640,8 +665,9 @@
                 name: "iPhone 13",
                 category: "iPhone",
                 specs: "128 Go • Batterie 95%+ • Garanti",
-                price: 3200,
+                price: 5890,
                 badge: "Promo",
+                image: "https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-13-01.jpg",
                 gradient: "from-blue-900 via-slate-800 to-slate-900",
                 icon: "fa-brands fa-apple",
                 accent: "text-cyan-300"
@@ -651,8 +677,9 @@
                 name: "Samsung Galaxy S24 Ultra",
                 category: "Samsung",
                 specs: "512 Go • 12 Go RAM • S-Pen Inclus",
-                price: 6800,
+                price: 12900,
                 badge: "Nouveau",
+                image: "https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-s24-ultra-5g-sm-s928-1.jpg",
                 gradient: "from-indigo-900 via-slate-800 to-slate-900",
                 icon: "fa-solid fa-mobile-screen-button",
                 accent: "text-indigo-300"
@@ -662,8 +689,9 @@
                 name: "Samsung Galaxy A55 5G",
                 category: "Samsung",
                 specs: "256 Go • 8 Go RAM • Écran Super AMOLED",
-                price: ,
+                price: 3890,
                 badge: "Populaire",
+                image: "https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-a55-5g-1.jpg",
                 gradient: "from-cyan-900 via-slate-800 to-slate-900",
                 icon: "fa-solid fa-mobile-screen",
                 accent: "text-cyan-300"
@@ -675,6 +703,7 @@
                 specs: "Réduction de bruit active • Boîtier USB-C",
                 price: 350,
                 badge: "Top Vente",
+                image: "https://fdn2.gsmarena.com/vv/pics/apple/apple-airpods-pro-2nd-gen-2023-1.jpg",
                 gradient: "from-sky-900 via-slate-800 to-slate-900",
                 icon: "fa-solid fa-headphones",
                 accent: "text-sky-300"
@@ -686,6 +715,7 @@
                 specs: "Adaptateur secteur + Câble rapide inclus",
                 price: 150,
                 badge: "Original",
+                image: "",
                 gradient: "from-emerald-900 via-slate-800 to-slate-900",
                 icon: "fa-solid fa-bolt",
                 accent: "text-emerald-300"
@@ -697,6 +727,7 @@
                 specs: "Protection renforcée • Compatible iPhone 11 à 16",
                 price: 90,
                 badge: "Nouveau",
+                image: "",
                 gradient: "from-purple-900 via-slate-800 to-slate-900",
                 icon: "fa-solid fa-shield",
                 accent: "text-purple-300"
@@ -708,11 +739,13 @@
                 specs: "Autonomie 24h • Son HD Bass • Micro intégré",
                 price: 180,
                 badge: "Offre",
+                image: "",
                 gradient: "from-teal-900 via-slate-800 to-slate-900",
                 icon: "fa-solid fa-ear-listen",
                 accent: "text-teal-300"
             }
         ];
+;
 
         // State
         let currentCategory = "Tout";
