@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHMED ELECTRONICS | Téléphonie & High-Tech à Missour</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations & scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white overflow-x-hidden">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
+            <span><i class="fa-solid fa-truck-fast mr-1.5"></i>Livraison rapide à <strong>Missour</strong> & partout au <strong>Maroc</strong></span>
+            <span class="hidden sm:inline">•</span>
+            <span><i class="fa-solid fa-hand-holding-dollar mr-1.5"></i>Paiement à la livraison (COD)</span>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">
+                            AHMED <span class="text-cyan-400">ELECTRONICS</span>
+                        </span>
+                        <span class="block text-[11px] text-slate-400 font-medium tracking-wider uppercase mt-0.5">
+                            Hay Jdid • Missour
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#accueil" class="hover:text-cyan-400 transition-colors">Accueil</a>
+                    <a href="#catalogue" class="hover:text-cyan-400 transition-colors">Produits</a>
+                    <a href="#avantages" class="hover:text-cyan-400 transition-colors">Nos Garanties</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-colors">Boutique & Contact</a>
+                </nav>
+
+                <!-- Action Buttons (WhatsApp + Cart + Mobile Menu) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Direct WhatsApp Header Button -->
+                    <a href="https://wa.me/212660423737?text=Salam%20Ahmed%20Electronics%2C%20bghit%20nsowel%203la%20wahd%20lproduit" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>06 60 42 37 37</span>
+                    </a>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart(true)" 
+                            aria-label="Ouvrir le panier"
+                            class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-bag-shopping text-cyan-400 text-lg"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">Panier</span>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 sm:static bg-cyan-500 text-slate-950 text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" 
+                            aria-label="Menu"
+                            class="md:hidden p-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white border border-slate-700">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Accueil</a>
+            <a href="#catalogue" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Catalogue Produits</a>
+            <a href="#avantages" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Nos Garanties</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Boutique & Contact</a>
+            <a href="https://wa.me/212660423737" target="_blank" class="flex items-center justify-center gap-2 w-full mt-2 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Discuter sur WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+        <!-- Ambient Background Glows -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[300px] bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        Boutique Officielle • Hay Jdid, Missour
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-6">
+                        Votre référence <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">High-Tech & Téléphonie</span> à Missour
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        iPhone, Samsung, et accessoires originaux au meilleur prix. Profitez d'un service de proximité à <strong>Missour</strong> et d'une livraison express partout au <strong>Maroc</strong> avec paiement à la livraison.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalogue" 
+                           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-base shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2.5 transition-all transform hover:-translate-y-0.5">
+                            <span>Découvrir le catalogue</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="https://wa.me/212660423737?text=Salam%20Ahmed%20Electronics%2C%20bghit%20nchouf%20les%20offres%20dyalkom" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 hover:border-emerald-500/50 font-bold text-base flex items-center justify-center gap-2.5 transition-all">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                            <span>Contacter sur WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Brand Pills -->
+                    <div class="mt-10 pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-slate-400 text-sm font-medium">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-brands fa-apple text-xl text-white"></i>
+                            <span>Apple iPhone</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen text-lg text-cyan-400"></i>
+                            <span>Samsung Galaxy</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-headphones text-lg text-blue-400"></i>
+                            <span>Accessoires Certifiés</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Decorative Card Frame -->
+                        <div class="rounded-3xl bg-gradient-to-b from-slate-800 to-slate-900 p-6 sm:p-8 border border-slate-700/80 shadow-2xl relative overflow-hidden">
+                            <div class="absolute -top-12 -right-12 w-40 h-40 bg-cyan-500/20 rounded-full blur-2xl"></div>
+                            
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+                                    En Vedette
+                                </span>
+                                <span class="text-xs text-slate-400 font-medium">
+                                    <i class="fa-solid fa-check-circle text-emerald-400 mr-1"></i>En Stock à Missour
+                                </span>
+                            </div>
+
+                            <!-- Vector Smartphone Illustration -->
+                            <div class="my-4 flex justify-center">
+                                <svg class="w-48 h-56 drop-shadow-[0_15px_25px_rgba(6,182,212,0.25)]" viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Phone Outer Body -->
+                                    <rect x="35" y="10" width="150" height="260" rx="28" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+                                    <!-- Screen -->
+                                    <rect x="43" y="18" width="134" height="244" rx="22" fill="url(#screenGrad)"/>
+                                    <!-- Dynamic Island -->
+                                    <rect x="85" y="28" width="50" height="12" rx="6" fill="#090D16"/>
+                                    <!-- Screen Abstract Tech Rings -->
+                                    <circle cx="110" cy="135" r="45" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="2"/>
+                                    <circle cx="110" cy="135" r="30" fill="#0EA5E9" fill-opacity="0.2"/>
+                                    <path d="M98 135L106 143L123 126" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- Bottom Bar -->
+                                    <rect x="85" y="248" width="50" height="4" rx="2" fill="#94A3B8"/>
+                                    <defs>
+                                        <linearGradient id="screenGrad" x1="43" y1="18" x2="177" y2="262" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#0F172A"/>
+                                            <stop offset="0.5" stop-color="#1E3A8A"/>
+                                            <stop offset="1" stop-color="#0891B2"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <h3 class="text-xl font-bold text-white">Smartphones & Accessoires</h3>
+                                <p class="text-sm text-slate-400 mt-1">Neuf sous emballage & État impeccable garanti</p>
+                                <div class="mt-5 pt-4 border-t border-slate-700/70 flex items-center justify-between">
+                                    <div class="text-left">
+                                        <span class="block text-xs text-slate-400">Visitez notre magasin</span>
+                                        <span class="text-sm font-semibold text-white">Hay Jdid, Missour</span>
+                                    </div>
+                                    <a href="#contact" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold border border-slate-700 transition">
+                                        Localisation <i class="fa-solid fa-location-dot ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges Section -->
+    <section id="avantages" class="py-10 bg-slate-900/70 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Badge 1 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base">Produits 100% Garantis</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Qualité vérifiée et garantie sur tous nos appareils.</p>
+                    </div>
+                </div>
+
+                <!-- Badge 2 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base">Paiement à la livraison</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Payez en espèces (COD) uniquement à la réception.</p>
+                    </div>
+                </div>
+
+                <!-- Badge 3 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base">Livraison Express</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Le jour même à Missour et 24h-48h partout au Maroc.</p>
+                    </div>
+                </div>
+
+                <!-- Badge 4 -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-sm sm:text-base">Service Client Réactif</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Assistance directe par téléphone ou WhatsApp 7j/7.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog Section -->
+    <section id="catalogue" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header & Search -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-cyan-400 font-bold text-sm uppercase tracking-wider">Notre Sélection</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Catalogue Produits</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2">Choisissez votre produit et commandez directement en ligne ou via WhatsApp.</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" 
+                           id="search-input" 
+                           oninput="filterProducts()"
+                           placeholder="Rechercher (ex: iPhone, AirPods...)" 
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-500 transition">
+                </div>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-10" id="category-tabs">
+                <button onclick="setCategory('Tout')" data-cat="Tout" class="cat-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20">
+                    Tout le catalogue
+                </button>
+                <button onclick="setCategory('iPhone')" data-cat="iPhone" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+                    <i class="fa-brands fa-apple mr-1.5"></i>iPhone
+                </button>
+                <button onclick="setCategory('Samsung')" data-cat="Samsung" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+                    <i class="fa-solid fa-mobile-screen mr-1.5"></i>Samsung
+                </button>
+                <button onclick="setCategory('Accessoires')" data-cat="Accessoires" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">
+                    <i class="fa-solid fa-headphones mr-1.5"></i>Accessoires
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products will be dynamically injected here by JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 rounded-3xl border border-slate-800">
+                <i class="fa-solid fa-box-open text-4xl text-slate-500 mb-3"></i>
+                <h3 class="text-lg font-bold text-white">Aucun produit trouvé</h3>
+                <p class="text-slate-400 text-sm mt-1">Essayez un autre mot-clé ou contactez-nous sur WhatsApp pour vérifier la disponibilité.</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm">
+                    Afficher tous les produits
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Location & Contact Footer Section -->
+    <footer id="contact" class="bg-slate-900 border-t border-slate-800 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Brand & Contact Details -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-mobile-screen-button text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xl font-extrabold text-white">AHMED ELECTRONICS</span>
+                            <span class="block text-xs text-cyan-400 font-medium">Boutique de téléphonie mobile</span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Votre destination de confiance à Missour pour l'achat de smartphones neufs et d'occasion certifiés (iPhone, Samsung) ainsi que tous les accessoires mobiles originaux.
+                    </p>
+
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3 text-slate-200">
+                            <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-cyan-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span><strong>Adresse :</strong> Hay Jdid, Missour, Maroc</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-200">
+                            <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                            </div>
+                            <a href="https://wa.me/212660423737" target="_blank" class="hover:text-emerald-400 transition">
+                                <strong>Tél / WhatsApp :</strong> 06 60 42 37 37
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-200">
+                            <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-pink-400 shrink-0">
+                                <i class="fa-brands fa-instagram text-base"></i>
+                            </div>
+                            <a href="https://instagram.com/electro_elkandou" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">
+                                <strong>Instagram :</strong> @electro_elkandou
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-200">
+                            <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <span><strong>Horaires :</strong> Lundi - Dimanche (09h30 - 22h00)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="text-white font-bold text-base">Navigation Rapide</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#accueil" class="hover:text-cyan-400 transition">Accueil</a></li>
+                        <li><a href="#catalogue" onclick="setCategory('iPhone')" class="hover:text-cyan-400 transition">Gamme Apple iPhone</a></li>
+                        <li><a href="#catalogue" onclick="setCategory('Samsung')" class="hover:text-cyan-400 transition">Gamme Samsung Galaxy</a></li>
+                        <li><a href="#catalogue" onclick="setCategory('Accessoires')" class="hover:text-cyan-400 transition">Accessoires & Chargeurs</a></li>
+                        <li><button onclick="toggleCart(true)" class="hover:text-cyan-400 transition">Mon Panier</button></li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Store Location Card (Hay Jdid, Missour) -->
+                <div class="lg:col-span-4">
+                    <h4 class="text-white font-bold text-base mb-4">Nous trouver à Missour</h4>
+                    <div class="rounded-2xl bg-slate-950 border border-slate-800 p-5 relative overflow-hidden">
+                        <!-- Stylized Map Grid Background -->
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 16px 16px;"></div>
+                        
+                        <div class="relative z-10 flex flex-col items-center text-center py-4">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl mb-3 animate-bounce">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <h5 class="text-white font-bold text-base">AHMED ELECTRONICS</h5>
+                            <p class="text-slate-400 text-xs mt-1">Quartier Hay Jdid, Missour 33250</p>
+                            
+                            <div class="mt-5 flex flex-wrap justify-center gap-2.5 w-full">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Hay+Jdid+Missour+Morocco" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+                                    <i class="fa-solid fa-diamond-turn-right"></i>
+                                    <span>Itinéraire Maps</span>
+                                </a>
+                                <a href="tel:+212660423737" 
+                                   class="flex-1 min-w-[120px] py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 flex items-center justify-center gap-2 transition">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <span>Appeler</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bottom -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 AHMED ELECTRONICS Missour. Tous droits réservés.</p>
+                <p>Paiement à la livraison (COD) • Missour & Tout le Maroc</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Button (Bottom Right) -->
+    <a href="https://wa.me/212660423737?text=Salam%20Ahmed%20Electronics%2C%20bghit%20m3loumat%203la%20wahd%20lproduit" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contacter sur WhatsApp"
+       class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-xl shadow-emerald-500/30 flex items-center justify-center text-3xl transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Toast Notification Box (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-24 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-800 border border-cyan-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-cyan-400 text-lg"></i>
+            <span id="toast-message">Produit ajouté au panier !</span>
+        </div>
+    </div>
+
+    <!-- Shopping Cart & COD Checkout Drawer Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Drawer Panel -->
+        <div class="absolute inset-y-0 right-0 max-w-md w-full bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col h-full">
+            
+            <!-- Drawer Header -->
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-cyan-400 text-lg"></i>
+                    <h3 class="font-extrabold text-white text-lg">Votre Panier</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Body (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Empty Cart Message -->
+                <div id="cart-empty-msg" class="text-center py-10">
+                    <div class="w-16 h-16 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <p class="text-slate-300 font-semibold">Votre panier est vide</p>
+                    <p class="text-slate-500 text-xs mt-1">Ajoutez des articles depuis le catalogue pour commander.</p>
+                </div>
+
+                <!-- Cash on Delivery (COD) Checkout Form -->
+                <div id="cod-form-section" class="hidden pt-4 border-t border-slate-800">
+                    <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-3 mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-hand-holding-dollar text-cyan-400 text-xl"></i>
+                        <div class="text-xs text-slate-300">
+                            <strong class="text-white block">Paiement à la livraison (COD)</strong>
+                            Aucun paiement en ligne requis. Payez à la réception.
+                        </div>
+                    </div>
+
+                    <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Nom complet *</label>
+                            <input type="text" id="cust-name" required placeholder="Ex: Youssef Alami" 
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Numéro de téléphone / WhatsApp *</label>
+                            <input type="tel" id="cust-phone" required placeholder="Ex: 06 12 34 56 78" 
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Ville *</label>
+                            <select id="cust-city" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                                <option value="Missour (Livraison Rapide)">Missour (Livraison Rapide)</option>
+                                <option value="Outat El Haj">Outat El Haj</option>
+                                <option value="Midelt">Midelt</option>
+                                <option value="Fès">Fès</option>
+                                <option value="Meknès">Meknès</option>
+                                <option value="Casablanca">Casablanca</option>
+                                <option value="Rabat">Rabat</option>
+                                <option value="Tanger">Tanger</option>
+                                <option value="Marrakech">Marrakech</option>
+                                <option value="Agadir">Agadir</option>
+                                <option value="Oujda">Oujda</option>
+                                <option value="Autre ville au Maroc">Autre ville au Maroc</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Adresse de livraison *</label>
+                            <input type="text" id="cust-address" required placeholder="Quartier, Rue, N°..." 
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-cyan-500 focus:outline-none">
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition mt-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Confirmer la commande via WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Order Success Confirmation Box -->
+                <div id="order-success-box" class="hidden text-center py-6 px-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl space-y-3">
+                    <div class="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-white">Commande Préparée !</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Votre récapitulatif a été généré pour <strong>AHMED ELECTRONICS</strong>. Si WhatsApp ne s'est pas ouvert automatiquement, cliquez ci-dessous :
+                    </p>
+                    <a id="manual-wa-link" href="#" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Envoyer sur WhatsApp
+                    </a>
+                    <button onclick="resetAfterOrder()" class="block w-full text-xs text-slate-400 hover:text-white underline pt-2">
+                        Continuer mes achats
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Drawer Footer Total -->
+            <div id="cart-footer" class="hidden p-5 border-t border-slate-800 bg-slate-950">
+                <div class="flex items-center justify-between text-sm text-slate-400 mb-1">
+                    <span>Livraison</span>
+                    <span class="text-emerald-400 font-semibold">Gratuite à Missour</span>
+                </div>
+                <div class="flex items-center justify-between text-lg font-extrabold text-white">
+                    <span>Total à payer :</span>
+                    <span id="cart-total-price" class="text-cyan-400">0 MAD</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Shop Configuration
+        const SHOP_PHONE = "212660423737"; // 0660423737 formatted for WhatsApp API
+
+        // Realistic Electronics & Mobile Catalog Data
+        const products = [
+            {
+                id: 1,
+                name: "iPhone 15 Pro Max",
+                category: "iPhone",
+                specs: "256 Go • Titane Naturel • État Neuf / Garanti",
+                price: 13490,
+                badge: "Best-Seller",
+                gradient: "from-slate-700 via-slate-800 to-zinc-900",
+                icon: "fa-brands fa-apple",
+                accent: "text-amber-300"
+            },
+            {
+                id: 2,
+                name: "iPhone 13",
+                category: "iPhone",
+                specs: "128 Go • Batterie 95%+ • Garanti",
+                price: 5890,
+                badge: "Promo",
+                gradient: "from-blue-900 via-slate-800 to-slate-900",
+                icon: "fa-brands fa-apple",
+                accent: "text-cyan-300"
+            },
+            {
+                id: 3,
+                name: "Samsung Galaxy S24 Ultra",
+                category: "Samsung",
+                specs: "512 Go • 12 Go RAM • S-Pen Inclus",
+                price: 12900,
+                badge: "Nouveau",
+                gradient: "from-indigo-900 via-slate-800 to-slate-900",
+                icon: "fa-solid fa-mobile-screen-button",
+                accent: "text-indigo-300"
+            },
+            {
+                id: 4,
+                name: "Samsung Galaxy A55 5G",
+                category: "Samsung",
+                specs: "256 Go • 8 Go RAM • Écran Super AMOLED",
+                price: 3890,
+                badge: "Populaire",
+                gradient: "from-cyan-900 via-slate-800 to-slate-900",
+                icon: "fa-solid fa-mobile-screen",
+                accent: "text-cyan-300"
+            },
+            {
+                id: 5,
+                name: "AirPods Pro (2ème Gén)",
+                category: "Accessoires",
+                specs: "Réduction de bruit active • Boîtier USB-C",
+                price: 350,
+                badge: "Top Vente",
+                gradient: "from-sky-900 via-slate-800 to-slate-900",
+                icon: "fa-solid fa-headphones",
+                accent: "text-sky-300"
+            },
+            {
+                id: 6,
+                name: "Chargeur Rapide 20W USB-C",
+                category: "Accessoires",
+                specs: "Adaptateur secteur + Câble rapide inclus",
+                price: 150,
+                badge: "Original",
+                gradient: "from-emerald-900 via-slate-800 to-slate-900",
+                icon: "fa-solid fa-bolt",
+                accent: "text-emerald-300"
+            },
+            {
+                id: 7,
+                name: "Coque Antichoc MagSafe",
+                category: "Accessoires",
+                specs: "Protection renforcée • Compatible iPhone 11 à 16",
+                price: 90,
+                badge: "Nouveau",
+                gradient: "from-purple-900 via-slate-800 to-slate-900",
+                icon: "fa-solid fa-shield",
+                accent: "text-purple-300"
+            },
+            {
+                id: 8,
+                name: "Écouteurs Bluetooth Sport",
+                category: "Accessoires",
+                specs: "Autonomie 24h • Son HD Bass • Micro intégré",
+                price: 180,
+                badge: "Offre",
+                gradient: "from-teal-900 via-slate-800 to-slate-900",
+                icon: "fa-solid fa-ear-listen",
+                accent: "text-teal-300"
+            }
+        ];
+
+        // State
+        let currentCategory = "Tout";
+        let cart = [];
+
+        // Format currency in Moroccan Dirham (MAD)
+        function formatMAD(amount) {
+            return amount.toLocaleString('fr-MA') + " MAD";
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = products.filter(p => {
+                const matchesCat = currentCategory === "Tout" || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm) || 
+                                      p.specs.toLowerCase().includes(searchTerm) ||
+                                      p.category.toLowerCase().includes(searchTerm);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const waText = encodeURIComponent(`Salam Ahmed Electronics, bghit ncommander had lproduit :\n- ${product.name}\n- Prix : ${formatMAD(product.price)}`);
+                const waUrl = `https://wa.me/${SHOP_PHONE}?text=${waText}`;
+
+                return `
+                <div class="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div>
+                        <!-- Product Visual Header -->
+                        <div class="relative h-44 bg-gradient-to-br ${product.gradient} p-5 flex items-center justify-center overflow-hidden">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/70 backdrop-blur-sm text-cyan-300 text-[11px] font-bold border border-white/10">
+                                ${product.category}
+                            </span>
+                            ${product.badge ? `
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-cyan-500 text-slate-950 text-[11px] font-extrabold">
+                                ${product.badge}
+                            </span>` : ''}
+                            
+                            <!-- Tech SVG/Icon Illustration -->
+                            <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                                <i class="${product.icon} ${product.accent} text-4xl"></i>
+                            </div>
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="p-5 pb-3">
+                            <h3 class="text-white font-bold text-lg leading-snug group-hover:text-cyan-400 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="text-slate-400 text-xs mt-1.5 line-clamp-2 min-h-[32px]">
+                                ${product.specs}
+                            </p>
+                            <div class="mt-4 flex items-baseline justify-between">
+                                <span class="text-xl font-extrabold text-white">${formatMAD(product.price)}</span>
+                                <span class="text-[11px] text-emerald-400 font-medium">
+                                    <i class="fa-solid fa-circle-check mr-1"></i>En stock
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="p-5 pt-2 space-y-2">
+                        <button onclick="addToCart(${product.id})" 
+                                class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Ajouter au panier</span>
+                        </button>
+                        <a href="${waUrl}" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Commander via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // Category Selection Handler
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20";
+                } else {
+                    btn.className = "cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800";
+                }
+            });
+            renderProducts();
+        }
+
+        function filterProducts() {
+            renderProducts();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = "";
+            setCategory("Tout");
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+            }, 2600);
+        }
+
+        // Cart Logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} ajouté au panier`);
+        }
+
+        function updateQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('cart-empty-msg');
+            const formSection = document.getElementById('cod-form-section');
+            const cartFooter = document.getElementById('cart-footer');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const successBox = document.getElementById('order-success-box');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = "";
+                emptyMsg.classList.remove('hidden');
+                formSection.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+                successBox.classList.add('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            formSection.classList.remove('hidden');
+            cartFooter.classList.remove('hidden');
+            successBox.classList.add('hidden');
+            totalPriceEl.textContent = formatMAD(totalAmount);
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-950 border border-slate-800">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
+                            <i class="${item.icon} ${item.accent}"></i>
+                        </div>
+                        <div class="truncate">
+                            <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                            <span class="text-xs text-cyan-400 font-semibold">${formatMAD(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">
+                            -
+                        </button>
+                        <span class="text-xs font-bold text-white w-4 text-center">${item.qty}</span>
+                        <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center justify-center">
+                            +
+                        </button>
+                        <button onclick="removeFromCart(${item.id})" aria-label="Supprimer" class="ml-1 text-slate-500 hover:text-rose-400 text-xs p-1">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Drawer & Mobile Menu Toggles
+        function toggleCart(open) {
+            const modal = document.getElementById('cart-modal');
+            if (open) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Submit Cash on Delivery (COD) Order -> Formats & Opens WhatsApp
+        function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const city = document.getElementById('cust-city').value;
+            const address = document.getElementById('cust-address').value.trim();
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const itemsList = cart.map(item => `• ${item.qty}x ${item.name} (${formatMAD(item.price * item.qty)})`).join('\n');
+
+            const message = 
+`🛒 *NOUVELLE COMMANDE - AHMED ELECTRONICS*
+----------------------------------
+👤 *Client :* ${name}
+📞 *Tél :* ${phone}
+📍 *Ville :* ${city}
+🏠 *Adresse :* ${address}
+----------------------------------
+📦 *Articles commandés :*
+${itemsList}
+----------------------------------
+💰 *TOTAL À PAYER (COD) : ${formatMAD(totalAmount)}*`;
+
+            const waLink = `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(message)}`;
+
+            // Show confirmation screen inside drawer
+            document.getElementById('cod-form-section').classList.add('hidden');
+            document.getElementById('cart-items-container').classList.add('hidden');
+            document.getElementById('cart-footer').classList.add('hidden');
+            
+            const successBox = document.getElementById('order-success-box');
+            const manualLink = document.getElementById('manual-wa-link');
+            manualLink.href = waLink;
+            successBox.classList.remove('hidden');
+
+            // Open WhatsApp in new tab
+            window.open(waLink, '_blank', 'noopener,noreferrer');
+        }
+
+        function resetAfterOrder() {
+            cart = [];
+            document.getElementById('checkout-form').reset();
+            document.getElementById('cart-items-container').classList.remove('hidden');
+            updateCartUI();
+            toggleCart(false);
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
